@@ -6,23 +6,63 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Random Quote Generator</title>
 </head>
-<body class="bg-gradient-to-r from-blue-200 to-blue-400 min-h-screen flex justify-center items-center font-sans">
+<body class="bg-gradient-to-br from-indigo-900 to-purple-800 min-h-screen flex justify-center items-center font-sans p-4">
 
-    <!-- Card Container -->
-    <div class="bg-slate-100 p-8 rounded-2xl shadow-xl max-w-lg w-full text-center">
-        <h1 class="text-xl md:text-3xl font-serif font-extrabold italic underline underline-offset-8 mb-6">
-            Random Quote Generator
+    
+    <div class="bg-white/90 backdrop-blur-lg p-10 rounded-3xl shadow-2xl max-w-lg w-full text-center border border-white/20">
+        <h1 class="text-2xl md:text-4xl font-serif font-bold text-indigo-900 mb-8 tracking-tight">
+            Daily Inspiration
         </h1>
         
-        <button class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">
-            Generate Random Quote
-        </button>
         
-        <!-- Placeholder for your quote -->
-        <div id="quote-container" class="mt-8 text-lg text-gray-700">
-            <!-- Quotes will appear here -->
+        <div id="quote-container" class="min-h-32 flex items-center justify-center mb-8">
+            <p class="text-xl md:text-2xl font-medium text-slate-700 italic">
+                "Click the button to get inspired!"
+            </p>
         </div>
+
+        <button id="btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-indigo-500/50 transition-all duration-300 transform hover:-translate-y-1">
+            Generate Quote
+        </button>
     </div>
 
+    <script>
+        const quotes = [
+        "The only way to do great work is to love what you do.",
+        "Life is what happens when you're busy making other plans.",
+        "Get busy living or get busy dying.",
+        "You have within you right now, everything you need to deal with whatever the world can throw at you.",
+        "Believe you can and you're halfway there.",
+        "The future belongs to those who believe in the beauty of their dreams.",
+        "It does not matter how slowly you go as long as you do not stop.",
+        "Everything you’ve ever wanted is on the other side of fear.",
+        "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+        "Hardships often prepare ordinary people for an extraordinary destiny.",
+        "Don't watch the clock; do what it does. Keep going.",
+        "The only limit to our realization of tomorrow will be our doubts of today.",
+        "Act as if what you do makes a difference. It does.",
+        "Keep your face always toward the sunshine—and shadows will fall behind you.",
+        "What you get by achieving your goals is not as important as what you become by achieving your goals.",
+        "The best time to plant a tree was 20 years ago. The second best time is now.",
+        "Your time is limited, so don't waste it living someone else's life.",
+        "Turn your wounds into wisdom.",
+        "The only person you are destined to become is the person you decide to be.",
+        "It always seems impossible until it’s done."
+    ];// ... (your existing array remains the same)
+
+        const button = document.getElementById('btn');
+        const container = document.getElementById('quote-container');
+
+        button.addEventListener('click', () => {
+            const index = Math.floor(Math.random() * quotes.length);
+
+            container.style.opacity = 0;
+            setTimeout(() => {
+                container.innerHTML = `<p class="text-xl md:text-2xl font-medium text-slate-700 italic">"${quotes[index]}"</p>`;
+                container.style.opacity = 1;
+                container.style.transition = "opacity 0.5s ease-in-out";
+            }, 100);
+        });
+    </script>
 </body>
 </html>
