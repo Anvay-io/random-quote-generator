@@ -1,0 +1,13 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Node (in case you install tools later)
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
